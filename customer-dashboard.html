@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B3C49">
+  <meta name="description" content="Dashboard customer RuangTenang untuk pemesanan dan pengelolaan konsultasi.">
+  <title>Dashboard Customer | RuangTenang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="customer-dashboard.css?v=20261202-fix4-6-calendar">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body class="dashboard-body">
+  <div id="account-loading" class="account-loading-screen" role="status" aria-live="polite">
+    <div class="account-loading-card">
+      <a class="account-loading-brand" href="index.html" aria-label="RuangTenang">Ruang<span>Tenang</span></a>
+      <div class="account-loading-animation" aria-hidden="true">
+        <span class="account-loading-ring"></span>
+        <span class="account-loading-core"></span>
+      </div>
+      <h2 id="account-loading-title">Menyiapkan ruang tenangmu</h2>
+      <p id="account-loading-copy">Mohon tunggu sebentar. Kami sedang memuat akunmu.</p>
+      <div class="account-loading-progress" aria-hidden="true"><span></span></div>
+      <button id="account-loading-retry" class="outline-button" type="button" hidden>Coba muat ulang</button>
+    </div>
+  </div>
+  <div class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi customer">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html" aria-label="RuangTenang beranda">Ruang<span>Tenang</span></a>
+        <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="Tutup navigasi">×</button>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="avatar avatar-large" id="sidebarAvatar">—</div>
+        <div class="sidebar-profile-copy"><strong id="sidebarName">Customer</strong><span>Customer</span></div>
+      </div>
+
+      <nav class="side-nav">
+        <p class="nav-caption">MENU UTAMA</p>
+        <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item nav-booking" type="button" data-view="booking"><span class="nav-icon">＋</span>Buat Janji Konsultasi</button>
+        <button class="nav-item" type="button" data-view="schedule"><span class="nav-icon">▦</span>Jadwal Konsultasi</button>
+        <button class="nav-item" type="button" data-view="packages"><span class="nav-icon">▣</span>Paket Saya</button>
+        <button class="nav-item" type="button" data-view="history"><span class="nav-icon">◷</span>Riwayat Konsultasi</button>
+        <button class="nav-item" type="button" data-view="favorites"><span class="nav-icon">♡</span>Psikolog Favorit</button>
+        <button class="nav-item" type="button" data-view="payments"><span class="nav-icon">▤</span>Pembayaran</button>
+        <button class="nav-item" type="button" data-view="notifications"><span class="nav-icon">♧</span>Notifikasi <span class="nav-count" id="unreadCount">0</span></button>
+        <p class="nav-caption nav-caption-account">AKUN</p>
+        <button class="nav-item" type="button" data-view="profile"><span class="nav-icon">♙</span>Profil Saya</button>
+        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
+        <button class="nav-item" type="button" data-view="help"><span class="nav-icon">?</span>Pusat Bantuan</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help-box"><span class="help-spark">✦</span><strong>Butuh teman bercerita?</strong><p>Tim RuangTenang siap membantu.</p><button type="button" data-view="help">Hubungi bantuan <span>→</span></button></div>
+        <button class="logout-button" id="logoutButton" type="button"><span class="nav-icon">↪</span>Keluar</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi">☰</button>
+          <div><p class="topbar-eyebrow">RUANGTENANG / CUSTOMER PORTAL</p><h1 id="topbarTitle">Dashboard</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" data-view="notifications" aria-label="Buka notifikasi">♧<i id="notificationDot"></i></button>
+          <button class="topbar-user" type="button" data-view="profile"><span class="avatar avatar-small" id="topbarAvatar">—</span><span class="topbar-user-name" id="topbarName">Customer</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="preview-notice" id="integrationNotice" role="status" hidden></div>
+
+        <!-- DASHBOARD -->
+        <section class="page-view active" id="view-dashboard" data-page="dashboard">
+          <div class="welcome-row">
+            <div><p class="date-line" id="todayLabel"></p><h2>Halo, <span id="welcomeName">Customer</span> <span class="wave">✦</span></h2><p class="page-intro">Kelola konsultasi dan temukan ruang yang nyaman untuk bercerita.</p></div>
+            <button class="primary-button" type="button" data-start-booking><span>＋</span> Buat janji konsultasi</button>
+          </div>
+
+          <div class="stats-grid stats-grid-four">
+            <article class="stat-card stat-teal"><div class="stat-icon">◷</div><div><p>Konsultasi selesai</p><strong id="statCompleted">0</strong><span>Riwayat sesi</span></div></article>
+            <article class="stat-card stat-gold"><div class="stat-icon">▦</div><div><p>Jadwal mendatang</p><strong id="statUpcoming">0</strong><span>Sesi terjadwal</span></div></article>
+            <article class="stat-card stat-lilac"><div class="stat-icon">⌛</div><div><p>Menunggu admin</p><strong id="statWaiting">0</strong><span>Proses persetujuan</span></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon">✓</div><div><p>Pembayaran berhasil</p><strong id="statPaid">0</strong><span>Transaksi tercatat</span></div></article>
+          </div>
+
+          <div class="dashboard-columns">
+            <div class="main-column">
+              <section class="panel upcoming-panel">
+                <div class="panel-heading"><div><p class="section-kicker">KONSULTASI BERIKUTNYA</p><h3>Jadwal konsultasi terdekat</h3></div><button class="text-button" type="button" data-view="schedule">Lihat semua <span>→</span></button></div>
+                <div id="nextAppointment" class="dynamic-content"></div>
+              </section>
+              <section class="panel activity-panel">
+                <div class="panel-heading"><div><p class="section-kicker">PEMBARUAN AKUN</p><h3>Aktivitas terbaru</h3></div><button class="text-button" type="button" data-view="notifications">Lihat notifikasi <span>→</span></button></div>
+                <div class="activity-list" id="dashboardActivity"></div>
+              </section>
+              <section class="panel progress-panel">
+                <div class="panel-heading"><div><p class="section-kicker">STATUS PEMESANAN</p><h3>Proses konsultasimu</h3></div></div>
+                <div id="bookingProgress" class="booking-progress-empty"></div>
+              </section>
+            </div>
+            <div class="side-column">
+              <section class="wellbeing-card"><div class="wellbeing-decoration">✦</div><p class="section-kicker">PENGINGAT HARI INI</p><h3>Berikan ruang<br>untuk dirimu.</h3><p>Kamu tidak harus menyelesaikan semuanya sekaligus. Mulai dengan satu langkah kecil.</p><div class="breathing-art"><span></span><span></span><span></span><b>Tenang</b></div></section>
+              <section class="panel profile-mini-panel"><div class="panel-heading"><div><p class="section-kicker">AKUN SAYA</p><h3>Profil singkat</h3></div><button class="text-button" type="button" data-view="profile">Ubah</button></div><div class="mini-profile"><div class="avatar avatar-medium" id="miniAvatar">—</div><div><strong id="miniName">Customer</strong><span id="miniEmail">—</span></div></div><div class="profile-completion"><div><span>Kelengkapan profil</span><strong id="profileCompletion">—</strong></div><div class="progress-track"><span id="profileCompletionBar" style="width:0"></span></div></div></section>
+              <section class="support-card"><div class="support-icon">♡</div><div><strong>Perlu bantuan?</strong><p>Tim RuangTenang siap membantumu.</p><button type="button" data-view="help">Kunjungi pusat bantuan →</button></div></section>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING FLOW -->
+        <section class="page-view" id="view-booking" data-page="booking">
+          <div class="page-heading-row"><div><p class="section-kicker">PEMESANAN KONSULTASI</p><h2>Buat janji konsultasi</h2><p class="page-intro">Pilih kebutuhan, konsultan, dan jadwal. Periksa kembali pesanan sebelum pembayaran.</p></div><a class="text-button back-to-home" href="index.html#tim">Lihat direktori konsultan →</a></div>
+          <div class="booking-stepper" id="bookingStepper">
+            <div class="booking-step-indicator active" data-step-indicator="1"><span>1</span><small>Layanan</small></div><i></i>
+            <div class="booking-step-indicator" data-step-indicator="2"><span>2</span><small>Konsultan</small></div><i></i>
+            <div class="booking-step-indicator" data-step-indicator="3"><span>3</span><small>Jadwal</small></div><i></i>
+            <div class="booking-step-indicator" data-step-indicator="4"><span>4</span><small>Ringkasan</small></div><i></i>
+            <div class="booking-step-indicator" data-step-indicator="5"><span>5</span><small>Pembayaran</small></div>
+          </div>
+          <div class="booking-layout">
+            <div class="booking-main">
+              <section class="panel booking-panel" data-booking-step="1">
+                <div class="booking-panel-heading"><span class="step-overline">LANGKAH 01</span><h3>Ceritakan kebutuhan konsultasimu</h3><p>Pilih topik yang paling mendekati kebutuhanmu.</p></div>
+                <div class="form-field"><label for="bookingTopic">Topik konsultasi</label><select id="bookingTopic"><option value="Kecemasan dan stres">Kecemasan dan stres</option><option value="Suasana hati dan duka">Suasana hati dan duka</option><option value="Hubungan dan keluarga">Hubungan dan keluarga</option><option value="Anak dan remaja">Anak dan remaja</option><option value="Karier dan arah hidup">Karier dan arah hidup</option><option value="Asesmen psikologis">Asesmen psikologis</option><option value="Kesehatan mental umum">Kesehatan mental umum</option><option value="Adiksi dan kebiasaan kompulsif">Adiksi dan kebiasaan kompulsif</option><option value="Keluhan psikosomatik">Keluhan psikosomatik</option><option value="Gangguan tidur dan keluhan saraf">Gangguan tidur dan keluhan saraf</option><option value="Kehamilan dan pascamelahirkan">Kehamilan dan pascamelahirkan</option></select></div>
+                <div class="booking-subheading"><h4>Pilih paket konsultasi</h4><p>Harga dan durasi mengikuti paket yang dipilih.</p></div>
+                <div class="package-choice-grid" id="packageOptions">
+                  <button type="button" class="package-choice selected" data-package="single" aria-pressed="true"><span class="package-tag">SESI INDIVIDUAL</span><strong>Sesi tunggal</strong><b>Rp250.000</b><small>1 sesi · 60 menit</small></button>
+                  <button type="button" class="package-choice" data-package="four" aria-pressed="false"><span class="package-tag">PAKET BERKELANJUTAN</span><strong>Paket 4 sesi</strong><b>Rp850.000</b><small>4 sesi · sesuai jadwal</small></button>
+                  <button type="button" class="package-choice" data-package="couple" aria-pressed="false"><span class="package-tag">PASANGAN</span><strong>Konseling pasangan</strong><b>Rp400.000</b><small>1 sesi · 90 menit</small></button>
+                </div>
+                <div class="booking-subheading"><h4>Metode konsultasi</h4><p>Pilih metode yang paling nyaman untukmu.</p></div>
+                <div class="method-choice-grid" id="methodOptions">
+                  <label class="method-choice selected"><input type="radio" name="consultMethod" value="Video call" checked><span class="method-symbol">▣</span><span><strong>Video call</strong><small>Melalui Zoom</small></span></label>
+                  <label class="method-choice"><input type="radio" name="consultMethod" value="Telepon"><span class="method-symbol">☎</span><span><strong>Telepon</strong><small>Panggilan suara</small></span></label>
+                  <label class="method-choice"><input type="radio" name="consultMethod" value="Chat"><span class="method-symbol">▤</span><span><strong>Chat</strong><small>Pesan tertulis</small></span></label>
+                </div>
+                <div class="booking-actions"><span></span><button class="primary-button" type="button" id="toConsultant">Lanjut pilih konsultan <span>→</span></button></div>
+              </section>
+
+              <section class="panel booking-panel" data-booking-step="2" hidden>
+                <div class="booking-panel-heading"><span class="step-overline">LANGKAH 02</span><h3>Pilih konsultan</h3><p>Periksa spesialisasi dan fokus layanan sebelum memilih.</p></div>
+                <div class="consultant-choice-grid" id="consultantOptions"></div>
+                <div class="booking-actions"><button class="outline-button" type="button" data-booking-back="1">← Kembali</button><button class="primary-button" type="button" id="toSchedule">Lanjut pilih jadwal <span>→</span></button></div>
+              </section>
+
+              <section class="panel booking-panel" data-booking-step="3" hidden>
+                <div class="booking-panel-heading"><span class="step-overline">LANGKAH 03</span><h3>Tentukan tanggal dan jam</h3><p>Jadwal akan diperiksa sebelum pemesanan dapat dilanjutkan.</p></div>
+                <div class="calendar-date-field">
+                  <div class="calendar-date-heading">
+                    <div><span class="calendar-field-label">Pilih tanggal konsultasi</span><p>Tanggal berwarna hijau memiliki sesi yang masih dapat dipesan.</p></div>
+                    <div class="calendar-selected-date" id="bookingSelectedDate">Belum dipilih</div>
+                  </div>
+                  <div class="booking-calendar" id="bookingCalendar">
+                    <div class="booking-calendar-header">
+                      <button class="calendar-nav" type="button" data-calendar-prev aria-label="Bulan sebelumnya">‹</button>
+                      <div class="calendar-month-heading"><strong id="bookingCalendarMonth">Memuat kalender</strong><small>Waktu praktik mengikuti WIB</small></div>
+                      <button class="calendar-nav" type="button" data-calendar-next aria-label="Bulan berikutnya">›</button>
+                    </div>
+                    <div class="booking-calendar-weekdays" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+                    <div class="booking-calendar-days" id="bookingCalendarDays" role="group" aria-label="Pilih tanggal konsultasi"></div>
+                    <div class="booking-calendar-legend" aria-label="Keterangan ketersediaan">
+                      <span><i class="calendar-legend-dot is-available"></i>Tersedia</span>
+                      <span><i class="calendar-legend-dot is-full"></i>Penuh</span>
+                      <span><i class="calendar-legend-dot is-unavailable"></i>Tidak tersedia</span>
+                    </div>
+                    <p class="booking-calendar-status" id="bookingCalendarStatus" role="status" aria-live="polite">Memeriksa ketersediaan tanggal…</p>
+                  </div>
+                  <input id="bookingDate" type="date" hidden aria-hidden="true" tabindex="-1">
+                </div>
+                <div class="booking-subheading"><h4>Pilih rentang waktu yang tersedia</h4><p>Setiap slot menampilkan jam mulai dan jam selesai sesuai durasi layanan. Slot yang bertabrakan dengan jadwal lain akan dikunci.</p></div>
+                <div class="package-session-notice" id="packageSessionNotice" hidden><strong>Penjadwalan sesi paket</strong><span>Paket ini sudah dibayar melalui simulasi demo. Pilih jadwal sesi ini sesuai keinginanmu; tidak ada pembayaran tambahan.</span></div>
+                <div class="time-slot-grid" id="timeSlots"></div>
+                <div class="availability-message" id="availabilityMessage" aria-live="polite">Pilih tanggal dan jam, lalu periksa ketersediaan.</div>
+                <div class="booking-actions"><button class="outline-button" type="button" data-booking-back="2">← Kembali</button><button class="primary-button" type="button" id="checkAvailability">Periksa ketersediaan</button></div>
+              </section>
+
+              <section class="panel booking-panel" data-booking-step="4" hidden>
+                <div class="booking-panel-heading"><span class="step-overline">LANGKAH 04</span><h3>Periksa ringkasan pemesanan</h3><p>Pastikan semua informasi sudah sesuai sebelum pembayaran.</p></div>
+                <div id="bookingReview" class="booking-review"></div>
+                <div class="booking-actions"><button class="outline-button" type="button" data-booking-back="3">← Ubah jadwal</button><button class="primary-button" type="button" id="confirmBooking">Lanjut ke pembayaran <span>→</span></button></div>
+              </section>
+
+              <section class="panel booking-panel payment-flow-panel" data-booking-step="5" hidden>
+                <div class="booking-panel-heading"><span class="step-overline">LANGKAH 05</span><h3>Simulasi pembayaran</h3><p>Selesaikan alur demo tanpa transaksi uang sungguhan.</p></div>
+                <div id="paymentStage">
+                  <div class="qris-demo-wrap"><div class="qris-demo-code" aria-label="Mode simulasi pembayaran"><span>DEMO</span></div><div><span class="qris-label">RUANGTENANG · MODE DEMO</span><h4 id="qrisAmount">Rp250.000</h4><p>Pesanan sudah disimpan. Gunakan tombol simulasi untuk menyelesaikan proses pembayaran demo.</p><span class="qris-expiry">Status awal: menunggu simulasi</span></div></div>
+                  <div class="booking-actions"><button type="button" class="primary-button" id="simulate-paid">Simulasikan pembayaran berhasil</button><button type="button" class="outline-button" id="simulate-failed">Simulasikan pembayaran gagal</button></div><p id="simulation-status" aria-live="polite"></p>
+                  <p class="payment-safety-note">Mode demo: simulasi pembayaran hanya untuk pengujian. Tidak ada dana yang ditagihkan. Pesanan tetap menunggu konfirmasi admin.</p>
+                </div>
+                <div id="paymentResult" hidden></div>
+                <div class="booking-actions"><button class="outline-button" type="button" id="cancelBookingFlow">Batalkan pemesanan</button><button class="primary-button" type="button" id="backToPayments" data-view="payments" hidden>Lihat pembayaran</button></div>
+              </section>
+            </div>
+            <aside class="booking-aside">
+              <section class="panel booking-summary-card"><p class="section-kicker">RINGKASAN SEMENTARA</p><h3>Pesanan konsultasi</h3><div id="liveBookingSummary" class="live-booking-summary"><p>Pilih layanan untuk melihat ringkasan pesanan.</p></div><div class="summary-total"><span>Estimasi total</span><strong id="liveBookingTotal">Rp250.000</strong></div></section>
+              <section class="booking-assurance"><span>♡</span><div><strong>Privasi tetap dijaga</strong><p>Informasi pemesanan hanya digunakan untuk proses layanan dan administrasi konsultasi.</p></div></section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SCHEDULE -->
+        <section class="page-view" id="view-schedule" data-page="schedule">
+          <div class="page-heading-row"><div><p class="section-kicker">ATUR WAKTUMU</p><h2>Jadwal konsultasi</h2><p class="page-intro">Pantau status pembayaran, persetujuan admin, dan tautan sesi konsultasimu.</p></div><button class="primary-button" type="button" data-start-booking>＋ Buat janji baru</button></div>
+          <div class="filter-row" id="scheduleFilters"><button class="filter-chip active" type="button" data-schedule-filter="all">Semua</button><button class="filter-chip" type="button" data-schedule-filter="waiting_admin">Menunggu admin</button><button class="filter-chip" type="button" data-schedule-filter="confirmed">Terkonfirmasi</button><button class="filter-chip" type="button" data-schedule-filter="needs_reschedule">Jadwal alternatif</button></div>
+          <div class="data-list" id="scheduleList"></div>
+        </section>
+
+        <!-- CUSTOMER PACKAGE ENTITLEMENTS -->
+        <section class="page-view" id="view-packages" data-page="packages">
+          <div class="page-heading-row"><div><p class="section-kicker">HAK SESI KONSULTASI</p><h2>Paket saya</h2><p class="page-intro">Kelola empat sesi dalam satu paket. Pembayaran dilakukan satu kali, sedangkan jadwal setiap sesi dapat diatur secara bertahap.</p></div><button class="outline-button" type="button" data-view="schedule">Lihat jadwal konsultasi</button></div>
+          <div class="package-howto"><strong>Bagaimana paket 4 sesi bekerja?</strong><p>Setelah pembayaran berhasil, satu sesi pertama menunggu persetujuan admin. Tiga sesi lainnya menjadi hak sesi yang dapat dijadwalkan dari halaman ini. Tidak ada tagihan baru untuk sesi kedua sampai keempat.</p></div>
+          <div class="package-list" id="packageList"></div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="page-view" id="view-history" data-page="history">
+          <div class="page-heading-row"><div><p class="section-kicker">PERJALANANMU</p><h2>Riwayat konsultasi</h2><p class="page-intro">Daftar pemesanan, sesi selesai, dan perubahan status konsultasi.</p></div></div>
+          <div class="filter-row" id="historyFilters"><button class="filter-chip active" type="button" data-history-filter="all">Semua riwayat</button><button class="filter-chip" type="button" data-history-filter="completed">Selesai</button><button class="filter-chip" type="button" data-history-filter="cancelled">Dibatalkan</button></div>
+          <div class="data-list" id="historyList"></div>
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="page-view" id="view-favorites" data-page="favorites">
+          <div class="page-heading-row"><div><p class="section-kicker">PILIHANMU</p><h2>Psikolog favorit</h2><p class="page-intro">Simpan konsultan yang ingin kamu temui kembali.</p></div><a class="outline-button" href="index.html#tim">Lihat direktori konsultan</a></div>
+          <div class="favorite-grid" id="favoriteList"></div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="page-view" id="view-payments" data-page="payments">
+          <div class="page-heading-row"><div><p class="section-kicker">TRANSAKSI CUSTOMER</p><h2>Pembayaran</h2><p class="page-intro">Lihat status pembayaran dan rincian transaksi pemesanan konsultasi.</p></div></div>
+          <div class="payment-summary-grid">
+            <article class="payment-summary"><span class="summary-icon paid">✓</span><div><p>Total berhasil</p><strong id="paymentTotalPaid">Rp0</strong><small id="paymentCountPaid">0 transaksi</small></div></article>
+            <article class="payment-summary"><span class="summary-icon waiting">◷</span><div><p>Menunggu pembayaran</p><strong id="paymentTotalPending">Rp0</strong><small id="paymentCountPending">0 transaksi</small></div></article>
+            <article class="payment-summary"><span class="summary-icon method">▤</span><div><p>Metode pembayaran</p><strong>Simulasi Demo</strong><small>Mode pengujian</small></div></article>
+          </div>
+          <section class="panel payment-panel"><div class="panel-heading payment-heading"><div><p class="section-kicker">DAFTAR TRANSAKSI</p><h3>Riwayat pembayaran</h3></div><div class="payment-filters"><label class="sr-only" for="paymentFilter">Filter status pembayaran</label><select id="paymentFilter"><option value="all">Semua status</option><option value="paid">Berhasil</option><option value="pending">Menunggu</option><option value="failed">Gagal</option><option value="cancelled">Dibatalkan</option></select></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Transaksi</th><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Status</th><th></th></tr></thead><tbody id="paymentTableBody"></tbody></table></div><p class="demo-footnote">Riwayat ini menampilkan catatan pembayaran dan simulasi pada akunmu.</p></section>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="page-view" id="view-notifications" data-page="notifications">
+          <div class="page-heading-row"><div><p class="section-kicker">INFORMASI UNTUKMU</p><h2>Notifikasi</h2><p class="page-intro">Pembaruan pembayaran, persetujuan admin, dan jadwal konsultasi.</p></div><button class="outline-button" id="markAllRead" type="button">Tandai semua dibaca</button></div>
+          <div class="notification-list" id="notificationList"></div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page-view" id="view-profile" data-page="profile">
+          <div class="page-heading-row"><div><p class="section-kicker">INFORMASI PRIBADI</p><h2>Profil saya</h2><p class="page-intro">Pastikan informasi kontak untuk pemesanan selalu benar.</p></div></div>
+          <div class="panel form-panel"><div class="profile-form-head"><div class="avatar avatar-profile" id="profileAvatar">—</div><div><h3>Informasi akun</h3><p>Data profil ditampilkan pada ringkasan pemesanan.</p></div></div><form id="profileForm" class="profile-form"><div class="form-grid"><label>Nama lengkap<input id="profileName" name="name" type="text" required></label><label>Email<input id="profileEmail" name="email" type="email" required readonly></label><label>Nomor telepon<input id="profilePhone" name="phone" type="tel" required></label><label>Tanggal lahir<input id="profileBirth" name="birth" type="date"></label><label>Jenis kelamin<select id="profileGender" name="gender"><option value="">Pilih (opsional)</option><option>Perempuan</option><option>Laki-laki</option><option>Tidak ingin menyebutkan</option></select></label><label>Kota domisili<input id="profileCity" name="city" type="text" placeholder="Contoh: Surabaya"></label></div><div class="form-actions"><span id="profileMessage" class="form-message" aria-live="polite"></span><button class="primary-button" type="submit">Simpan perubahan</button></div></form></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-view" id="view-settings" data-page="settings">
+          <div class="page-heading-row"><div><p class="section-kicker">PREFERENSI</p><h2>Pengaturan</h2><p class="page-intro">Atur notifikasi dan preferensi akun RuangTenang.</p></div></div>
+          <div class="panel settings-panel"><div class="settings-row"><div><strong>Pengingat jadwal</strong><p>Terima pengingat sebelum sesi konsultasi dimulai.</p></div><label class="switch"><input type="checkbox" id="reminderSetting" checked><span></span></label></div><div class="settings-row"><div><strong>Notifikasi pembayaran</strong><p>Terima informasi perubahan status transaksi.</p></div><label class="switch"><input type="checkbox" id="paymentSetting" checked><span></span></label></div><div class="settings-row"><div><strong>Notifikasi informasi</strong><p>Terima pembaruan akun dan layanan.</p></div><label class="switch"><input type="checkbox" id="infoSetting" checked><span></span></label></div><div class="settings-row"><div><strong>Privasi profil</strong><p>Data profil hanya ditampilkan untuk kebutuhan layanan.</p></div><span class="privacy-pill">Aktif</span></div></div>
+          <div class="panel settings-panel danger-panel"><div><strong>Keluar dari akun</strong><p>Akhiri sesi customer pada perangkat ini.</p></div><button class="outline-button danger-button" type="button" id="settingsLogout">Keluar</button></div>
+        </section>
+
+        <!-- HELP -->
+        <section class="page-view" id="view-help" data-page="help">
+          <div class="page-heading-row"><div><p class="section-kicker">KAMI SIAP MEMBANTU</p><h2>Pusat bantuan</h2><p class="page-intro">Informasi tentang pemesanan, pembayaran, dan sesi konsultasi.</p></div></div>
+          <div class="help-grid"><article class="panel help-card"><span class="help-card-icon">✉</span><h3>Hubungi admin</h3><p>Untuk pertanyaan jadwal, akun, dan layanan konsultasi.</p><a href="https://wa.me/6282135888462">Chat WhatsApp</a></article><article class="panel help-card"><span class="help-card-icon">▤</span><h3>Kendala pembayaran</h3><p>Periksa status transaksi atau tanyakan kendala pembayaran.</p><button type="button" data-view="payments">Lihat pembayaran →</button></article><article class="panel help-card"><span class="help-card-icon">♡</span><h3>Privasi dan keamanan</h3><p>Data akun dan informasi konsultasi perlu dikelola dengan akses terbatas.</p><button type="button" data-view="settings">Lihat pengaturan →</button></article></div>
+          <div class="panel faq-panel"><h3>Pertanyaan yang sering diajukan</h3><details><summary>Bagaimana cara membuat janji konsultasi?</summary><p>Pilih Buat Janji Konsultasi, tentukan topik, paket, metode, konsultan, tanggal, dan jam. Setelah itu periksa ringkasan dan ikuti instruksi pembayaran.</p></details><details><summary>Mengapa jadwal saya masih menunggu admin?</summary><p>Setelah pembayaran tercatat, admin perlu memeriksa dan menyetujui pemesanan. Status akan diperbarui pada menu Jadwal Konsultasi.</p></details><details><summary>Di mana tautan Zoom ditampilkan?</summary><p>Jika metode konsultasi adalah video call, tautan akan muncul pada detail jadwal setelah admin atau konsultan memasukkannya.</p></details><details><summary>Bagaimana jika jadwal tidak tersedia?</summary><p>Pilih tanggal atau jam alternatif yang ditampilkan pada langkah pemeriksaan jadwal.</p></details><details><summary>Bagaimana cara menggunakan Paket 4 Sesi?</summary><p>Customer membayar satu kali untuk empat sesi. Sesi pertama dijadwalkan saat pembelian. Setelah pembayaran berhasil, tiga sesi berikutnya dapat dijadwalkan melalui menu Paket Saya tanpa pembayaran tambahan. Setiap jadwal tetap menunggu persetujuan admin.</p></details><details><summary>Apakah pembayaran pada halaman ini merupakan transaksi sungguhan?</summary><p>Belum. Halaman ini menggunakan simulasi untuk keperluan pengujian. Tidak ada dana yang ditagihkan atau dipindahkan.</p></details></div>
+        </section>
+
+        <footer class="dashboard-footer"><span>© <span id="footerYear">2026</span> RuangTenang</span><span>Ruang aman untuk cerita dan bertumbuh.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div class="modal-backdrop terms-modal-backdrop" id="termsModal" hidden>
+    <section class="modal-card terms-modal-card" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+      <button class="modal-close" type="button" id="termsModalClose" aria-label="Tutup">×</button>
+      <p class="section-kicker">RUANGTENANG · PEMESANAN</p>
+      <h2 id="termsModalTitle">Syarat dan Ketentuan</h2>
+      <p class="terms-intro">Silakan baca seluruh ketentuan berikut sebelum melanjutkan ke pembayaran.</p>
+      <div class="terms-scroll" id="termsScroll" tabindex="0" aria-label="Syarat dan ketentuan yang dapat digulir">
+        <h3>SYARAT DAN KETENTUAN PEMBAYARAN RUANGTENANG</h3>
+        <p>Dengan melanjutkan proses pemesanan dan pembayaran, pengguna dianggap telah membaca, memahami, dan menyetujui ketentuan berikut:</p>
+        <ol>
+          <li>Pengguna wajib memastikan seluruh informasi pemesanan, termasuk pilihan layanan, konsultan, tanggal, dan waktu konsultasi telah sesuai sebelum melakukan pembayaran.</li>
+          <li>Pembayaran dilakukan sesuai nominal yang tertera pada halaman pemesanan. Pemesanan diproses setelah pembayaran berhasil diverifikasi oleh sistem atau pihak RuangTenang.</li>
+          <li>Pengguna bertanggung jawab atas kebenaran informasi yang diberikan selama proses pendaftaran dan pemesanan layanan.</li>
+          <li>Setiap pemesanan yang telah dikonfirmasi dan dibayarkan mengikuti jadwal konsultasi yang dipilih pada saat pemesanan. Pengguna diharapkan memastikan ketersediaan waktu sebelum menyelesaikan transaksi.</li>
+          <li>Perubahan jadwal konsultasi tidak dapat dilakukan setelah pemesanan dikonfirmasi, kecuali terdapat kondisi khusus yang disetujui oleh pihak RuangTenang.</li>
+          <li>Pembayaran yang telah berhasil dilakukan tidak dapat dibatalkan atau dikembalikan atas permintaan pribadi pengguna, kecuali apabila terdapat kesalahan transaksi atau kondisi tertentu yang menjadi tanggung jawab pihak RuangTenang.</li>
+          <li>Apabila pengguna tidak hadir pada jadwal konsultasi yang telah disepakati tanpa pemberitahuan atau konfirmasi sebelumnya, sesi konsultasi dapat dianggap telah digunakan.</li>
+          <li>Pengguna wajib menjaga etika dan menghormati konsultan selama sesi konsultasi berlangsung serta tidak menyalahgunakan layanan yang disediakan oleh RuangTenang.</li>
+          <li>RuangTenang dapat melakukan penyesuaian terhadap layanan atau ketentuan operasional apabila diperlukan. Perubahan yang berdampak pada pengguna akan diinformasikan melalui saluran komunikasi yang tersedia.</li>
+          <li>Informasi pribadi dan data konsultasi pengguna akan dijaga kerahasiaannya serta dikelola sesuai dengan kebijakan privasi RuangTenang.</li>
+          <li>Apabila terdapat kendala terkait pemesanan, pembayaran, atau layanan, pengguna dapat menghubungi tim administrasi RuangTenang melalui saluran bantuan resmi yang tersedia.</li>
+          <li>Dengan mencentang kotak persetujuan dan melanjutkan pembayaran, pengguna menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan RuangTenang.</li>
+        </ol>
+        <p class="terms-end-note">— Akhir Syarat dan Ketentuan —</p>
+      </div>
+      <p class="terms-scroll-hint" id="termsScrollHint">Gulir hingga bagian paling bawah untuk mengaktifkan persetujuan.</p>
+      <label class="terms-agree-row"><input type="checkbox" id="termsAgree" disabled><span>Saya telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan RuangTenang.</span></label>
+      <div class="terms-modal-actions">
+        <button class="outline-button" type="button" id="termsCancel">Kembali</button>
+        <button class="primary-button" type="button" id="termsContinue" disabled>Lanjut ke pembayaran →</button>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="detailModal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" id="modalClose" aria-label="Tutup">×</button><p class="section-kicker">RUANGTENANG</p><h2 id="modalTitle">Detail</h2><div id="modalContent"></div><button class="primary-button modal-done" type="button" id="modalDone">Tutup</button></section></div>
+
+  <script src="api-client.js?v=20261202-php-api-session-fix-1"></script>
+  <script src="api-config.js?v=20261202-php-api-session-fix-1"></script>
+  <script src="portal-contract.js?v=20261202-fix4-2-favorites"></script>
+  <script src="customer-dashboard.js?v=20261202-php-api-session-fix-1"></script>
+</body>
+</html>

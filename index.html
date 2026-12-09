@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>RuangTenang - Konsultasi Psikolog Online</title>
+  <meta name="description" content="Konsultasi dengan psikolog berizin lewat video call atau chat. Jadwal fleksibel, data terjaga rahasia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261202-fix4-1">
+  <script>
+    (function () {
+      try {
+        var current = new URL(window.location.href);
+        var changed = false;
+        ['identifier', 'password'].forEach(function (key) {
+          if (current.searchParams.has(key)) {
+            current.searchParams.delete(key);
+            changed = true;
+          }
+        });
+        if (changed && window.history && window.history.replaceState) {
+          window.history.replaceState(
+            null,
+            document.title,
+            current.pathname + (current.search || '') + (current.hash || '')
+          );
+        }
+      } catch (error) {}
+    })();
+  </script>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a href="#" class="logo">Ruang<b>Tenang</b></a>
+    <button type="button" class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara">Cara kerja</a>
+      <a href="#tim">Psikolog &amp; Dokter</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+      <a href="konsultan/index.html" class="btn btn-ghost btn-konsultan">Login Konsultan / Admin</a>
+      <a href="#authPanel" class="btn btn-sun">Buat janji</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="badge">Psikolog berizin</p>
+        <h1>Cerita apa pun boleh. Mulai dari satu sesi bersama psikolog.</h1>
+        <p class="lead">Konsultasi lewat video call, telepon, atau chat dari rumah. Pilih jadwal yang cocok, kami cocokkan dengan psikolog sesuai kebutuhanmu.</p>
+        <div class="hero-cta">
+          <a href="#authPanel" class="btn btn-sun btn-lg">Konsultasi sekarang</a>
+          <a href="#cara" class="btn btn-ghost btn-lg">Lihat cara kerjanya</a>
+        </div>
+        <ul class="hero-points">
+          <li>Pilih sendiri jadwal konsultasi</li>
+          <li>Data dan cerita terjaga kerahasiaannya</li>
+          <li>Dokter berpengalaman dan bersertifikasi</li>
+        </ul>
+        <img class="hero-illustration" src="assets/ruang-cerita.svg" width="600" height="274" alt="">
+      </div>
+
+      <section class="auth-card" id="authPanel" aria-labelledby="authTitle">
+        <h2 id="authTitle">Masuk atau buat akun</h2>
+        <p class="auth-subtitle">Kamu perlu memiliki akun terlebih dahulu untuk bisa memesan sesi konsultasi dengan psikolog.</p>
+
+        <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Pilih masuk atau daftar">
+          <button class="auth-tab is-active" type="button" role="tab" id="loginTab"
+            aria-selected="true" aria-controls="loginForm" data-auth-mode="login">Masuk</button>
+          <button class="auth-tab" type="button" role="tab" id="registerTab"
+            aria-selected="false" aria-controls="registerForm" data-auth-mode="register">Daftar</button>
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate method="post" action="#authPanel" onsubmit="return false;">
+          <label for="loginIdentifier">Email</label>
+          <input id="loginIdentifier" name="identifier" type="email"
+            placeholder="nama@email.com"
+            autocomplete="username" required>
+
+          <label for="loginPassword">Kata sandi</label>
+          <div class="auth-password-wrap">
+            <input id="loginPassword" name="password" type="password"
+              placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-toggle-password="loginPassword"
+              aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+
+          <div class="auth-forgot-row">
+            <button class="auth-link" type="button" data-auth-forgot>Lupa kata sandi?</button>
+          </div>
+          <button class="btn btn-wa btn-block auth-submit" type="submit">Masuk</button>
+        </form>
+
+        
+
+        <form class="auth-form" id="registerForm" hidden novalidate method="post" action="#authPanel" onsubmit="return false;">
+          <label for="registerName">Nama lengkap</label>
+          <input id="registerName" name="name" type="text" placeholder="Masukkan nama lengkap"
+            autocomplete="name" required>
+
+          <label for="registerEmail">Email</label>
+          <input id="registerEmail" name="email" type="email" placeholder="nama@email.com"
+            autocomplete="email" required>
+
+          <label for="registerPhone">Nomor telepon</label>
+          <input id="registerPhone" name="phone" type="tel" placeholder="Contoh: 081234567890"
+            autocomplete="tel" required>
+
+          <label for="registerPassword">Kata sandi</label>
+          <div class="auth-password-wrap">
+            <input id="registerPassword" name="password" type="password"
+              placeholder="Buat kata sandi minimal 8 karakter" autocomplete="new-password"
+              minlength="8" required>
+            <button class="password-toggle" type="button" data-toggle-password="registerPassword"
+              aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+
+          <label for="registerPasswordConfirm">Ulangi kata sandi</label>
+          <input id="registerPasswordConfirm" name="passwordConfirm" type="password"
+            placeholder="Masukkan ulang kata sandi" autocomplete="new-password" minlength="8" required>
+
+          <button class="btn btn-wa btn-block auth-submit" type="submit">Buat akun baru</button>
+        </form>
+
+        <form class="auth-form" id="recoveryForm" hidden novalidate method="post" action="#authPanel" onsubmit="return false;">
+          <p class="auth-helper">Buat kata sandi baru untuk akun RuangTenang Anda.</p>
+          <label for="recoveryPassword">Kata sandi baru</label>
+          <div class="auth-password-wrap">
+            <input id="recoveryPassword" name="password" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-toggle-password="recoveryPassword" aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+          <label for="recoveryPasswordConfirm">Ulangi kata sandi baru</label>
+          <input id="recoveryPasswordConfirm" name="passwordConfirm" type="password" placeholder="Masukkan ulang kata sandi" minlength="8" autocomplete="new-password" required>
+          <button class="btn btn-wa btn-block auth-submit" type="submit">Perbarui kata sandi</button>
+          <button class="auth-link" type="button" data-auth-mode="login">Kembali ke halaman masuk</button>
+        </form>
+
+        <p class="auth-status" id="authStatus" role="status" aria-live="polite" hidden></p>
+
+        
+
+        <p class="auth-switch-note" id="loginSwitchNote">
+          Belum punya akun?
+          <button class="auth-link auth-switch-link" type="button" data-auth-mode="register">Daftar akun baru <span aria-hidden="true">→</span></button>
+        </p>
+        <p class="auth-switch-note" id="registerSwitchNote" hidden>
+          Sudah punya akun?
+          <button class="auth-link auth-switch-link" type="button" data-auth-mode="login">Masuk di sini</button>
+        </p>
+      </section>
+    </div>
+  </section>
+
+  
+
+  <section class="sec" id="layanan">
+    <div class="wrap">
+      <h2 class="sec-title">Yang bisa dibantu psikolog kami</h2>
+      <div class="services">
+        <article><h3>Kecemasan dan stres</h3><p>Pikiran berisik, sulit tidur, dada terasa sesak sebelum bekerja atau ujian.</p></article>
+        <article><h3>Suasana hati dan duka</h3><p>Sedih berlarut, kehilangan semangat, atau sedang berduka dan butuh ditemani.</p></article>
+        <article><h3>Hubungan</h3><p>Konflik dengan pasangan, keluarga, atau rekan kerja, termasuk persiapan menikah.</p></article>
+        <article><h3>Anak dan remaja</h3><p>Sulit fokus, emosi meledak, masalah sekolah, atau pergaulan. Orang tua ikut didampingi.</p></article>
+        <article><h3>Karier dan arah hidup</h3><p>Burnout, bingung memilih jalur, atau merasa jalan di tempat.</p></article>
+        <article><h3>Asesmen psikologis</h3><p>Tes minat bakat, kepribadian, dan kebutuhan seleksi, lengkap dengan laporan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mist" id="cara">
+    <div class="wrap">
+      <h2 class="sec-title">Mulai konsultasi dalam empat langkah</h2>
+      <ol class="steps">
+        <li><h3>Isi data dan pilih topik</h3><p>Masukkan nama, nomor telepon, dan masalah yang ingin dibahas.</p></li>
+        <li><h3>Pilih konsultan dan jadwal</h3><p>Lihat konsultan sesuai topikmu, lalu pilih tanggal, paket, dan waktu.</p></li>
+        <li><h3>Bayar dan terima tautan</h3><p>Setelah konfirmasi, tautan video call dikirim lewat WhatsApp.</p></li>
+        <li><h3>Mulai sesi</h3><p>Ikuti konsultasi sesuai waktu dan durasi paket yang dikonfirmasi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="tim">
+    <div class="wrap">
+      <h2 class="sec-title">Tim Psikolog dan Dokter Spesialis</h2>
+      <div class="team"></div>
+      <p id="directory-state" role="status">Memuat daftar konsultan…</p>
+      <template id="kartu-konsultan">
+        <article class="pro" tabindex="0">
+          <img class="avatar-photo" width="88" height="88" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" hidden>
+          <span class="avatar-photo pro-initials" aria-hidden="true"></span>
+          <h3 data-profil="nama"></h3>
+          <p class="role" data-profil="spesialisasi"></p>
+          <p class="pro-desc" data-profil="ringkasan"></p>
+          <button type="button" class="btn btn-ghost-dark" data-ahli="">Pilih konsultan ini</button>
+          <div class="pop" role="tooltip">
+            <strong data-profil="nama"></strong>
+            <dl>
+              <dt>Pendidikan</dt><dd data-profil="pendidikan"></dd>
+              <dt>Pengalaman</dt><dd data-profil="pengalaman"></dd>
+              <dt>Menangani</dt><dd data-profil="menangani"></dd>
+              <dt>Jadwal praktik</dt><dd data-profil="jadwal_praktik"></dd>
+              <dt>Bahasa</dt><dd data-profil="bahasa"></dd>
+              <dt>Sesi</dt><dd data-profil="sesi"></dd>
+            </dl>
+          </div>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <section class="sec sec-ink" id="harga">
+    <div class="wrap">
+      <h2 class="sec-title">Biaya jelas di awal</h2>
+      <div class="plans">
+        <article>
+          <h3>Sesi tunggal</h3>
+          <p class="price">Rp250.000<small>/ 60 menit</small></p>
+          <ul><li>Video call, telepon, atau chat</li><li>Ringkasan sesi</li></ul>
+          <button class="btn btn-sun btn-block" data-paket="Sesi tunggal (60 menit)">Pilih paket ini</button>
+        </article>
+        <article class="featured">
+          <p class="tag">Paling sering dipilih</p>
+          <h3>Paket 4 sesi</h3>
+          <p class="price">Rp850.000<small>/ 4 sesi</small></p>
+          <ul><li>Psikolog yang sama tiap sesi</li><li>Catatan perkembangan</li><li>Hemat Rp150.000</li></ul>
+          <button class="btn btn-sun btn-block" data-paket="Paket 4 sesi">Pilih paket ini</button>
+        </article>
+        <article>
+          <h3>Konseling pasangan</h3>
+          <p class="price">Rp400.000<small>/ 90 menit</small></p>
+          <ul><li>Satu psikolog untuk berdua</li><li>Ruang aman untuk dua pihak</li></ul>
+          <button class="btn btn-sun btn-block" data-paket="Konseling pasangan">Pilih paket ini</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="sec sec-mist" id="faq">
+    <div class="wrap narrow">
+      <h2 class="sec-title">Pertanyaan yang sering muncul</h2>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Apakah konsultasi online seefektif bertemu langsung?<i></i></button>
+          <div class="faq-a"><p>Untuk banyak masalah umum seperti cemas, stres, dan hubungan, konseling online terbukti membantu. Untuk kondisi yang membutuhkan penanganan intensif, psikolog akan menyarankan langkah lanjutan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Apakah ceritaku aman?<i></i></button>
+          <div class="faq-a"><p>Psikolog terikat kode etik untuk menjaga kerahasiaan. Cerita dan data pribadimu tidak dibagikan tanpa persetujuanmu, kecuali ada risiko serius bagi keselamatan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Bagaimana jika aku tidak cocok dengan psikolognya?<i></i></button>
+          <div class="faq-a"><p>Kamu bisa meminta ganti psikolog di sesi pertama tanpa biaya tambahan.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Apa yang perlu disiapkan sebelum sesi?<i></i></button>
+          <div class="faq-a"><p>Koneksi internet stabil, tempat yang tenang, dan headphone bila ada. Tidak perlu menyiapkan cerita yang rapi, mulai saja dari apa yang terasa paling mengganggu.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Apakah layanan ini untuk kondisi darurat?<i></i></button>
+          <div class="faq-a"><p>Tidak. Jika kamu atau orang di dekatmu berisiko menyakiti diri, segera hubungi layanan gawat darurat setempat atau datang ke IGD terdekat.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Tidak harus menunggu parah untuk bicara dengan psikolog.</h2>
+      <a href="#authPanel" class="btn btn-sun btn-lg">Buat janji hari ini</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><a href="#" class="logo">Ruang<b>Tenang</b></a><p>Layanan konsultasi psikologi online.</p></div>
+    <div><p>WhatsApp: +6282135888462</p><p>Email: 25051214113@mhs.unesa.ac.id</p><p>Senin-Minggu, 08.00-21.00 WIB</p></div>
+    <p class="copy">&copy; <span id="year"></span> RuangTenang. Seluruh hak cipta dilindungi.</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">Chat WA</a>
+
+<script src="api-client.js?v=20261202-php-api-session-fix-1"></script>
+<script src="api-config.js?v=20261202-php-api-session-fix-1"></script>
+<script src="profil-konsultan.js?v=20261202-fix4-1"></script>
+<script src="script.js?v=20261202-php-api-session-fix-1"></script>
+</body>
+</html>
