@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3c49">
+  <meta name="description" content="Portal administrasi RuangTenang untuk mengelola konsultasi, dokter, psikolog, dan customer.">
+  <title>Admin RuangTenang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261202-fix4-4-2-admin-loading">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z"/><path d="M8 12.5c1.4-1.5 2.6-1.5 4 0s2.6 1.5 4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.2a4 4 0 0 1 0 7.6"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3v2M10 3v2M4 4H3v5a5 5 0 0 0 10 0V4h-1m-4 10v2a5 5 0 0 0 10 0v-3"/><circle cx="18" cy="10" r="3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 15l4-4 3 3 6-7"/><path d="M16 7h5v5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1)"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m6 4 5 5-5 5m-6-5h11"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 6.2c6.9-1.3 12 5.8 12 5.8a16 16 0 0 1-3.2 3.4M6.4 7.7A16 16 0 0 0 2 12s3.6 6 10 6a10 10 0 0 0 3.7-.7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10m-7 7h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 17v2a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3h2a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.8l-1 1a14 14 0 0 0 5.9 5.9l1-1a2 2 0 0 1 1.8-.6l2.8.4A2 2 0 0 1 21 17Z"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m4 5 2 2 4-4"/></symbol>
+  </svg>
+
+  <main id="login-view" class="login-view">
+    <section class="login-brand">
+      <a class="brand brand-login" href="#login" aria-label="RuangTenang">
+        <span class="brand-mark"><svg class="icon"><use href="#i-brand"></use></svg></span>
+        <span>Ruang<b>Tenang</b></span>
+      </a>
+      <div class="login-brand-copy">
+        <p class="eyebrow">PORTAL ADMINISTRATOR</p>
+        <h1>Ruang kendali<br>layanan yang<br><em>lebih tenang.</em></h1>
+        <p>Kelola konsultasi, dokter, psikolog, dan customer dalam satu ruang administrasi yang terintegrasi.</p>
+        <ul class="login-features">
+          <li><svg class="icon"><use href="#i-calendar"></use></svg> Pemantauan seluruh jadwal konsultasi</li>
+          <li><svg class="icon"><use href="#i-users"></use></svg> Pengelolaan dokter dan customer</li>
+          <li><svg class="icon"><use href="#i-chart"></use></svg> Statistik dan laporan layanan</li>
+        </ul>
+      </div>
+      <div class="login-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-leaf">✳</span></div>
+      <p class="login-brand-foot">Harum dalam kepedulian, tenang dalam pelayanan.</p>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-inner">
+        <span class="login-emblem"><svg class="icon"><use href="#i-lock"></use></svg></span>
+        <p class="eyebrow">SELAMAT DATANG KEMBALI</p>
+        <h2 id="login-title">Masuk sebagai Admin</h2>
+        <p class="login-description">Gunakan akun administrator yang telah diberikan untuk mengakses dashboard RuangTenang.</p>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Email admin</label>
+            <div class="input-shell"><svg class="icon input-leading"><use href="#i-mail"></use></svg><input id="login-email" name="email" type="email" placeholder="admin@ruangtenang.id" autocomplete="username" required></div>
+          </div>
+          <div class="field">
+            <label for="login-password">Kata sandi</label>
+            <div class="input-shell"><svg class="icon input-leading"><use href="#i-lock"></use></svg><input id="login-password" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required><button class="icon-button password-toggle" id="password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="icon"><use href="#i-eye"></use></svg></button></div>
+          </div>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button class="button button-sun login-submit" id="login-submit" type="submit">Masuk ke dashboard <svg class="icon"><use href="#i-arrow"></use></svg></button>
+        </form>
+        <a class="button button-sun login-submit portal-switch" href="../konsultan/index.html">Kembali ke portal konsultan</a>
+        <p class="login-foot">© <span class="year"></span> RuangTenang · Akses khusus administrator</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-view" hidden>
+    <button id="nav-overlay" class="nav-overlay" type="button" tabindex="-1" aria-label="Tutup navigasi" hidden></button>
+    <aside id="sidebar" class="sidebar">
+      <a href="#dashboard" class="brand sidebar-brand" data-page-link="dashboard">
+        <span class="brand-mark"><svg class="icon"><use href="#i-brand"></use></svg></span><span>Ruang<b>Tenang</b></span>
+      </a>
+      <p class="sidebar-caption">MENU UTAMA</p>
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <a href="#dashboard" data-view="dashboard" class="active"><svg class="icon"><use href="#i-grid"></use></svg><span>Dashboard</span></a>
+        <a href="#jadwal" data-view="jadwal"><svg class="icon"><use href="#i-calendar"></use></svg><span>Jadwal konsultasi</span><span class="nav-count" id="nav-schedule-count">0</span></a>
+        <a href="#dokter" data-view="dokter"><svg class="icon"><use href="#i-stethoscope"></use></svg><span>Dokter & Psikolog</span></a>
+        <a href="#customer" data-view="customer"><svg class="icon"><use href="#i-users"></use></svg><span>Data customer</span></a>
+        <a href="#laporan" data-view="laporan"><svg class="icon"><use href="#i-chart"></use></svg><span>Laporan</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="sidebar-caption">PREFERENSI</p>
+        <nav class="sidebar-nav"><a href="#pengaturan" data-view="pengaturan"><svg class="icon"><use href="#i-settings"></use></svg><span>Pengaturan</span></a></nav>
+        <div class="sidebar-identity"><span class="avatar avatar-admin">AD</span><span class="identity-copy"><strong id="sidebar-admin-name">Administrator</strong><small id="sidebar-admin-email">Admin RuangTenang</small></span><span class="online-dot"></span></div>
+        <button type="button" class="logout-button" id="logout"><svg class="icon"><use href="#i-logout"></use></svg> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="app-body">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="nav-toggle" type="button" class="icon-button mobile-menu" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"></use></svg></button>
+          <div class="breadcrumb"><span>RuangTenang</span><svg class="icon"><use href="#i-chevron"></use></svg><strong id="breadcrumb-current">Dashboard</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-date" id="topbar-date"></span>
+          <button class="icon-button notifications-button" id="notifications" type="button" aria-label="Lihat informasi"><svg class="icon"><use href="#i-bell"></use></svg><span class="notification-dot"></span></button>
+          <div class="topbar-profile"><span class="avatar avatar-admin">AD</span><span><strong id="topbar-admin-name">Administrator</strong><small>Admin</small></span></div>
+        </div>
+      </header>
+      <main id="workspace" class="workspace" tabindex="-1"></main>
+      <footer class="workspace-footer"><span>© <span class="year"></span> RuangTenang</span><span>Seluruh waktu ditampilkan dalam WIB (UTC+7)</span></footer>
+    </div>
+  </div>
+
+  <div id="admin-loading-screen" class="admin-loading-screen" role="status" aria-live="polite">
+    <div class="admin-loading-card">
+      <a class="admin-loading-brand" href="index.html" aria-label="RuangTenang">Ruang<span>Tenang</span></a>
+      <div class="admin-loading-animation" aria-hidden="true">
+        <span class="admin-loading-ring"></span>
+        <span class="admin-loading-core"></span>
+      </div>
+      <h2 id="admin-loading-title">Menyiapkan portal admin</h2>
+      <p id="admin-loading-copy">Mohon tunggu sebentar. Kami sedang memeriksa akses dan menyiapkan data layanan.</p>
+      <div class="admin-loading-progress" aria-hidden="true"><span></span></div>
+      <button id="admin-loading-retry" class="button button-outline" type="button" hidden>Muat ulang halaman</button>
+    </div>
+  </div>
+
+  <dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><div><p class="eyebrow" id="dialog-eyebrow">RUANGTENANG</p><h2 id="dialog-title">Detail</h2></div><button type="button" class="icon-button" id="dialog-close" aria-label="Tutup dialog"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript-note">Aktifkan JavaScript untuk menggunakan portal admin RuangTenang.</p></noscript>
+
+  <script src="../api-client.js?v=20261202-php-api-session-fix-1"></script>
+  <script src="../api-config.js?v=20261202-php-api-session-fix-1"></script>
+  <script src="admin.js?v=20261202-php-api-session-fix-1"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="105" y1="54" x2="508" y2="247" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#32797B"/>
+      <stop offset="1" stop-color="#24666F"/>
+    </linearGradient>
+    <pattern id="grain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r=".8" fill="#E3F1DC" opacity=".34"/>
+      <circle cx="9" cy="10" r=".5" fill="#E3F1DC" opacity=".23"/>
+    </pattern>
+  </defs>
+
+  <!-- Sudut ruang dan jendela -->
+  <path d="M39 216c0-40 35-68 73-105C154 70 187 18 269 16c57-2 76 34 124 42 39 7 75-8 110 19 31 23 60 84 54 128-6 48-58 51-122 51H145c-62 0-105-7-106-40Z" fill="url(#wall)"/>
+  <path d="M39 216c0-40 35-68 73-105C154 70 187 18 269 16c57-2 76 34 124 42 39 7 75-8 110 19 31 23 60 84 54 128-6 48-58 51-122 51H145c-62 0-105-7-106-40Z" fill="url(#grain)"/>
+  <path d="M246 167V98a57 57 0 0 1 114 0v69Z" fill="#9FCBC0" opacity=".27"/>
+  <path d="M246 167V98a57 57 0 0 1 114 0v69Zm57-125v125m-57-57h114m-121 57h128" stroke="#BFE0D4" stroke-width="2.4" stroke-linecap="round" opacity=".46"/>
+  <path d="M276 92c7-8 15-7 21-1m18 39c7-6 17-6 25 0" stroke="#E6F2E1" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  <ellipse cx="300" cy="242" rx="234" ry="21" fill="#164D59" opacity=".72"/>
+  <path d="M70 243h456" stroke="#9BCBC0" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+
+  <!-- Perabot dan tanaman -->
+  <g stroke="#173D4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m111 215-8 28m92-28 7 28m206-27-7 27m95-27 8 27" stroke="#D5AB73" stroke-width="5.5"/>
+    <path d="M108 208c-6-23-20-65-9-77 8-10 26-9 39 0 16 12 24 39 29 58h32c13 0 18 10 17 20-1 7-7 11-15 11h-73c-10 0-17-3-20-12Z" fill="#EAB76E"/>
+    <path d="M104 184c11-4 17 1 21 8l6 13h76m-78-64c9 7 16 22 18 34" opacity=".55"/>
+    <path d="M494 208c6-23 20-65 9-77-8-10-26-9-39 0-16 12-24 39-29 58h-32c-13 0-18 10-17 20 1 7 7 11 15 11h73c10 0 17-3 20-12Z" fill="#80B5AF"/>
+    <path d="M498 184c-11-4-17 1-21 8l-6 13h-76m78-64c-9 7-16 22-18 34" opacity=".58"/>
+
+    <path d="M64 216c1-19-5-37-15-54m15 54c3-21 13-32 24-43m-25 32c-6-10-15-13-25-15" stroke="#A8D4BA"/>
+    <path d="M56 180c-15-2-21-13-20-29 15 4 21 13 20 29Z" fill="#9DC6A5"/>
+    <path d="M73 190c-1-15 9-23 24-25-3 15-11 23-24 25Z" fill="#C8D8A3"/>
+    <path d="M53 201c-15 2-24-5-29-16 14-2 24 5 29 16Z" fill="#73ABA0"/>
+    <path d="M46 211h37l-5 23a8 8 0 0 1-8 6H59a8 8 0 0 1-8-6Z" fill="#DA957F"/>
+    <path d="M44 211h41" stroke="#F3C2A4" stroke-width="4"/>
+
+    <path d="m279 199-8 42m53-42 9 42" stroke="#D5AB73" stroke-width="4.5"/>
+    <rect x="262" y="190" width="79" height="10" rx="5" fill="#F1C98E"/>
+    <path d="M284 176h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5Zm14 2h3a3 3 0 0 1 0 6h-3" fill="#F7EBD7"/>
+    <path d="M310 177h13v7a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5Zm13 2h3a3 3 0 0 1 0 6h-3" fill="#C1DAD4"/>
+  </g>
+
+  <!-- Karakter kiri -->
+  <g stroke="#173D4A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M154 121c-13-18-5-45 12-51 19-7 37 4 38 24 0 13-6 29-5 44l-48 6c4-8 8-14 3-23Z" fill="#233944"/>
+    <path d="M178 113v17l13 10 9-14-5-16" fill="#DDA486"/>
+    <path d="M197 82c5 5 6 12 7 17l5 6-5 3c-1 10-5 15-12 14-7 0-13-5-17-11-8 1-11-9-5-11 3-1 5 0 7 3 0-9 7-18 20-21Z" fill="#F1BA96"/>
+    <path d="M171 100c4 1 5 3 6 5 2-13 11-17 21-22m-1 18h.1m-3 10q3 2 6 1"/>
+    <path d="M151 186c-5-13-4-38 6-49 5-6 12-9 22-11 8 11 16 12 21 0 15 5 20 17 26 29l17-10 7 10c-13 13-24 25-34 22l-15-12-4 25Z" fill="#EAA391"/>
+    <path d="M242 146c4-5 12-11 17-9 2 1-1 5-4 7 7-1 11-1 11 2 0 4-8 7-16 9Z" fill="#F1BA96"/>
+    <path d="M152 181c11 6 29 7 46 3l23 5c9 2 15 8 17 16l8 25-13 4-14-24-36-1c-20 0-31-9-31-28Z" fill="#B9D4B3"/>
+    <path d="M192 194h26c11 0 14 9 13 16l-6 23-15-1 2-20-28-3" fill="#CEE0BC"/>
+    <path d="m210 232 15 1 5 6c2 3 0 5-4 5h-22c-3 0-5-3-3-5Zm24-1 12-3 10 8c3 3 2 6-2 6h-19l-4-5Z" fill="#F6E9CF"/>
+    <path d="M173 151c4 10 8 15 18 17l17 5-4 9c-15-1-29-5-35-12" fill="none" stroke="#A5544F"/>
+    <path d="M208 173c7-1 13 2 15 5 1 3-6 6-12 5l-7-1Z" fill="#F1BA96"/>
+  </g>
+
+  <!-- Karakter kanan -->
+  <g stroke="#173D4A" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M404 110l-4 17 9 10 15-9-1-22" fill="#B97658"/>
+    <path d="M430 88c-1 11 2 20-6 27-8 7-22 7-28-5l-4-3 4-6c0-12 9-20 19-19 7 0 12 2 15 6Z" fill="#D79770"/>
+    <path d="M399 89c-2-7 2-16 11-17 4-5 13-6 17-2 7 0 12 6 12 14 0 10-6 20-10 24l-4-5c4-3 4-7 1-9-2-2-5 0-6 3l-4-9c-6 3-12 3-17 1Z" fill="#203744"/>
+    <path d="M402 101h.1m-2 10c2 2 5 2 7 1"/>
+    <path d="M449 185c5-19 1-39-7-49-6-7-12-10-20-12-9 10-15 10-21 0-12 4-18 13-22 25l-10 19 10 9 17-16 1 28Z" fill="#F1DDB7"/>
+    <path d="M398 186c15 2 35 2 50-3-2 17-11 25-29 26l-26 1-18 24-13-4 11-26c4-10 11-15 25-18Z" fill="#638E9F"/>
+    <path d="m417 197-26 2c-11 1-15 9-13 17l5 17 15-1-3-20 27-3" fill="#82A9AF"/>
+    <path d="m397 232-14 1-8 6c-3 3-1 5 3 5h21c3 0 4-3 3-5Zm-25-1-10-3-11 7c-4 3-2 7 2 7h19l5-5Z" fill="#F6E9CF"/>
+    <path d="m371 166-11-3c-5-2-13-1-12 3 0 4 9 9 21 10l8-2Z" fill="#D79770"/>
+    <path d="m422 153-12 17-21 5 3 9c18-1 31-3 38-16l4-7" fill="#F1DDB7"/>
+    <path d="M390 175c-5-2-13-1-15 2-2 4 8 8 17 7Z" fill="#D79770"/>
+  </g>
+
+  <!-- Gelembung percakapan dan aksen -->
+  <g stroke="#173D4A" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M111 43c0-11 8-19 19-19h46c11 0 19 8 19 19s-8 19-19 19h-22l-13 9 1-9h-12c-11 0-19-8-19-19Z" fill="#F6D79A"/>
+    <path d="M405 40c0-11 8-19 19-19h39c11 0 19 8 19 19s-8 19-19 19h-11l1 9-13-9h-16c-11 0-19-8-19-19Z" fill="#DBEAD9"/>
+  </g>
+  <path d="M137 43h.1m16 0h.1m16 0h.1" stroke="#235360" stroke-width="5" stroke-linecap="round"/>
+  <path d="M443 47s-13-7-10-13c2-4 7-3 10 1 3-4 8-5 10-1 3 6-10 13-10 13Z" fill="#C87568"/>
+  <path d="M72 109c0 8-3 11-11 12 8 1 11 4 11 12 1-8 4-11 12-12-8-1-11-4-12-12Zm441-34c0 7-3 10-10 11 7 1 10 4 10 11 1-7 4-10 11-11-7-1-10-4-11-11Z" fill="#EAC783"/>
+  <path d="M523 157c17-1 31-10 36-22m-527-28c13-15 29-25 49-31" stroke="#A9D2C5" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7" opacity=".68"/>
+  <circle cx="96" cy="72" r="3" fill="#B2D4C7"/>
+  <circle cx="536" cy="106" r="3" fill="#B2D4C7"/>
+</svg>
